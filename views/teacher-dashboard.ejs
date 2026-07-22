@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Directory — CSC VALOD</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <%- include('partials/nav', { activePage: 'teacher-dashboard' }) %>
+
+    <div class="container-wide section-spacing">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 2rem; margin-bottom: 3rem;">
+            <div>
+                <div style="font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-muted); margin-bottom: 0.5rem;">
+                    CSC VALOD Administration
+                </div>
+                <h1 class="hero-title" style="font-size: 46px;">Student Roster Directory</h1>
+                <p class="text-muted" style="margin-top: 0.4rem; font-size: 1.05rem;">
+                    Master record of <strong><%= students.length %></strong> enrolled students across LKG and SKG wings.
+                </p>
+            </div>
+
+            <!-- Instant Search Input -->
+            <div style="min-width: 280px;">
+                <label class="form-label-minimal" for="search-input">Search Roster</label>
+                <input type="text" id="search-input" class="input-underline" placeholder="Search by name or ID..." onkeyup="filterStudents()">
+            </div>
+        </div>
+
+        <div class="hairline-divider"></div>
+
+        <!-- Master Student Roster Table -->
+        <table class="table-minimal" id="roster-table" style="margin-top: 3rem;">
+            <thead>
+                <tr>
+                    <th style="width: 12%;">Student ID</th>
+                    <th style="width: 30%;">Student Name</th>
+                    <th style="width: 18%;">Roll Number</th>
+                    <th style="width: 12%;">Class</th>
+                    <th style="width: 14%;">Overall Marks %</th>
+                    <th style="width: 14%; text-align: right;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (students && students.length > 0) { %>
+                    <% students.forEach(s => { %>
+                        <tr class="student-row">
+                            <td style="font-family: monospace; font-size: 0.95rem; color: var(--color-text-muted);">
+                                <%= s.student_id %>
+                            </td>
+                            <td class="subject-serif student-name" style="font-size: 1.15rem;">
+                                <%= s.name %>
+                            </td>
+                            <td style="font-family: monospace; font-size: 0.95rem;">
+                                <%= s.roll_no %>
+                            </td>
+                            <td>
+                                <span class="grade-badge-minimal"><%= s.semester %></span>
+                            </td>
+                            <td>
+                                <strong><%= s.avgPct %>%</strong>
+                            </td>
+                            <td style="text-align: right;">
+                                <a href="/updatedetails?student_id=<%= s.student_id %>" class="btn-pill" style="font-size: 0.85rem; padding: 0.4rem 1rem;">
+                                    <span>Edit Details</span>
+                                    <span>→</span>
+                                </a>
+                            </td>
+                        </tr>
+                    <% }); %>
+                <% } else { %>
+                    <tr>
+                        <td colspan="6" style="text-align: center; color: var(--color-text-muted); padding: 3rem 0;">
+                            No student records found in database.
+                        </td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+
+    <footer class="minimal-footer">
+        <p>CSC VALOD Primary Academy. Built with Express, EJS & PostgreSQL.</p>
+    </footer>
+
+    <script>
+        function filterStudents() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const rows = document.querySelectorAll('.student-row');
+            
+            rows.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                if (text.includes(query)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

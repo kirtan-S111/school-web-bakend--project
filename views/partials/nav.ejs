@@ -1,0 +1,35 @@
+<nav class="nav-header">
+    <div class="nav-container">
+        <a href="<%= user ? (user.role === 'teacher' ? '/teacher/dashboard' : (user.is_first_login ? '/welcome' : '/student-info')) : '/login' %>" class="nav-brand">
+            CSC VALOD
+        </a>
+
+        <div class="nav-right">
+            <% if (user) { %>
+                <% if (user.role === 'teacher') { %>
+                    <a href="/teacher/dashboard" class="nav-link <%= activePage === 'teacher-dashboard' ? 'active' : '' %>">
+                        Master Directory
+                    </a>
+                    <span class="nav-user-label">Teacher Admin</span>
+                <% } else { %>
+                    <a href="/student-info" class="nav-link <%= activePage === 'student-info' ? 'active' : '' %>">
+                        Profile
+                    </a>
+                    <a href="/marks" class="nav-link <%= activePage === 'marks' ? 'active' : '' %>">
+                        Marks
+                    </a>
+                    <a href="/attendance" class="nav-link <%= activePage === 'attendance' ? 'active' : '' %>">
+                        Attendance
+                    </a>
+                    <span class="nav-user-label"><%= user.name %></span>
+                <% } %>
+                <a href="/logout" class="nav-link" style="color: var(--color-text-muted);">
+                    Sign out
+                </a>
+            <% } else { %>
+                <a href="/login" class="nav-link <%= activePage === 'login' ? 'active' : '' %>">Student Sign in</a>
+                <a href="/teacher/login" class="nav-link <%= activePage === 'teacher-login' ? 'active' : '' %>" style="font-weight: 600; color: var(--color-text);">Teacher Access</a>
+            <% } %>
+        </div>
+    </div>
+</nav>
